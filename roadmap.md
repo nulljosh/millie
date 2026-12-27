@@ -4,15 +4,6 @@ Each line ships on its own, tested and deployed.
 
 ## Done
 
-- [x] **Live calls app.** A Mac window that shows every call word by word (2026-12-15).
-- [x] **Cut in.** Type in the Mac app and Millie says it on the live call (2026-12-15).
-- [x] **Joshua's own calls.** Samantha, the weather, his messages and his list, locked behind a texted code (2026-12-15).
-- [x] **No more stalling.** She answers while Twilio waits out the pause, on Samantha's model (2026-12-15).
-- [x] **Interrupting and goodbyes.** Talk over her and she stops; she stays until you say bye (2026-12-15).
-- [x] **Tasks.** Ask by phone, get Claude's plan by text, start it with a code (2026-12-15).
-- [x] **Calendar.** Joshua texts `calendar <link>` once; callers hear busy or nothing booked, never what it is (2026-12-15).
-- [x] **Voicemail.** When she calls out and hears the beep she leaves a short message, or hangs up if it was an order (2026-12-15).
-- [x] **The phone works the Mac.** Apps, sites, volume, music and the screen, from a short list, behind a fresh code (2026-12-15).
 
 ## Next: more of the Mac by phone
 
