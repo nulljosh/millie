@@ -29,7 +29,7 @@ enum Desk {
     // MARK: Apps
 
     private static let nicknames = ["email": "Mail", "my email": "Mail", "inbox": "Mail", "browser": "", "web browser": "", "internet": "",
-                                    "settings": "System Settings", "texts": "Messages", "chrome": "Google Chrome", "files": "Finder", "app store connect": "Cyllene"]
+                                    "settings": "System Settings", "texts": "Messages", "chrome": "Google Chrome", "files": "Finder", "app store connect": "Trippy"]
 
     /// An app by the name he said: exact first, then the only one that contains it.
     static func find(_ said: String) -> URL? {
