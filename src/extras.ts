@@ -90,7 +90,8 @@ export async function runTags(reply: string, kv: KV, fallback: (q: string) => Pr
   for (const r of rem.values) await remember(kv, r);
   reply = rem.reply;
   // [WEATHER], or a bare upper case WEATHER when the model drops the brackets.
-  if (/\[WEATHER\]|\bWEATHER\b/.test(reply) || /\[weather\]/i.test(reply)) reply = reply.replace(/\[WEATHER\]|\bWEATHER\b/gi, "").trim() + " " + (await weather());
+  // Only the tag goes: "the weather" in her own sentence stays.
+  if (/\[WEATHER\]|\bWEATHER\b/.test(reply) || /\[weather\]/i.test(reply)) reply = reply.replace(/\[weather\]/gi, "").replace(/\bWEATHER\b/g, "").trim() + " " + (await weather());
   if (/\[EVENTS\]|\bEVENTS\b/.test(reply)) reply = reply.replace(/\[EVENTS\]|\bEVENTS\b/g, "").trim() + " " + (await events(ticketsKey));
   const ask = pullTag(reply, "ASK");
   reply = ask.reply;
