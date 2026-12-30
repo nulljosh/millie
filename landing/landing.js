@@ -30,3 +30,16 @@
     items.forEach(function (e) { io.observe(e); });
   });
 })();
+// The footer's keycaps dial the number, one key at a time, each time they come on screen.
+(function () {
+  var keys = document.getElementById('keys');
+  if (!keys || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var caps = Array.prototype.slice.call(keys.children), busy = false;
+  new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting || busy) return; busy = true;
+    caps.forEach(function (k, i) {
+      setTimeout(function () { k.classList.add('down'); }, 300 + i * 170);
+      setTimeout(function () { k.classList.remove('down'); if (i === caps.length - 1) busy = false; }, 300 + i * 170 + 260);
+    });
+  }, { threshold: .8 }).observe(keys);
+})();
