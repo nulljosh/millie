@@ -23,7 +23,7 @@ export type PostCall = {
 };
 
 // Null for anything that isn't a finished call's transcript. Who called comes from the phone details, or from the
-// system variables when the call was registered through the Worker. ours: the Secretary number.
+// system variables when the call was registered through the Worker. ours: Millie's number.
 export function parsePostCall(event: PostCall, ours: string) {
   const d = event.data;
   if (event.type !== "post_call_transcription" || !d?.conversation_id) return null;

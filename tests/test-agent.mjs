@@ -22,7 +22,7 @@ test("agent tools: key, transfer, quiet hours, callback, projects", async (t) =>
     return Response.json({});
   };
   const tool = (name, body, key = "k") =>
-    worker.fetch(new Request(`https://secretary.jaybulb.com/agent/${name}`, { method: "POST", headers: { authorization: `Bearer ${key}` }, body: JSON.stringify(body) }), env, {});
+    worker.fetch(new Request(`https://millie.jaybulb.com/agent/${name}`, { method: "POST", headers: { authorization: `Bearer ${key}` }, body: JSON.stringify(body) }), env, {});
   const urgent = { call_sid: "CA1", from: "+16045550122", why: "water leak" };
 
   assert.equal((await tool("transfer", urgent, "wrong")).status, 401);

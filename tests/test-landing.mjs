@@ -120,3 +120,21 @@ test("the hero scene never shows a real person's number", () => {
   assert.ok(numbers.length > 0);
   for (const n of numbers) assert.ok(n === "6042621424" || n.slice(3, 6) === "555", n);
 });
+
+test("the pages carry the new name and address, and the old name only where it explains itself", () => {
+  const home = read("index.html");
+  assert.match(home, /<title>Millie\./);
+  assert.match(home, /<link rel="canonical" href="https:\/\/millie\.jaybulb\.com\/">/);
+  for (const u of attrs(home, "content").filter((c) => c.startsWith("https://"))) assert.ok(u.startsWith("https://millie.jaybulb.com/"), u);
+  assert.doesNotMatch(home, /secretary/i, "the home page still says Secretary");
+  // The privacy page says once what it used to be called, and names the old address that still works.
+  const privacy = read("privacy.html").replace("Until December 2026 it was called Secretary.", "").replace("the old address secretary.jaybulb.com", "");
+  assert.doesNotMatch(privacy, /secretary/i);
+});
+
+test("the Worker answers both addresses, the old one first", () => {
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const hosts = [...toml.matchAll(/pattern = "([^"]+)", custom_domain = true/g)].map((m) => m[1]);
+  assert.deepEqual(hosts, ["secretary.jaybulb.com", "millie.jaybulb.com"]);
+  assert.match(toml, /^name = "secretary"$/m, "a renamed Worker is a new Worker with no secrets or stored calls");
+});

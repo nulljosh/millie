@@ -26,7 +26,7 @@ const tool = (name, path, description, properties) => ({
   name,
   description,
   api_schema: {
-    url: `https://secretary.jaybulb.com/agent/${path}`,
+    url: `https://millie.jaybulb.com/agent/${path}`,
     method: "POST",
     ...(properties && { request_body_schema: { type: "object", required: Object.keys(properties), properties } }),
   },

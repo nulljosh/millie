@@ -354,8 +354,8 @@ struct KeyView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Connect to Millie").font(.title2.weight(.semibold))
             Text(feed.link == .badKey
-                 ? "That key didn't work. Run macos/build.sh install in the Secretary folder to make a new one, or paste one here."
-                 : "Run macos/build.sh install in the Secretary folder and it sets the key for you, or paste one here.")
+                 ? "That key didn't work. Run macos/build.sh install in the millie folder to make a new one, or paste one here."
+                 : "Run macos/build.sh install in the millie folder and it sets the key for you, or paste one here.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 SecureField("Key", text: $key).textFieldStyle(.roundedBorder).onSubmit { connect() }

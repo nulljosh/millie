@@ -32,7 +32,7 @@ test("only a real goodbye hangs up", () => {
 
 test("Twilio signatures are checked", async () => {
   const env = { TWILIO_AUTH_TOKEN: "test-token" };
-  const url = "https://secretary.jaybulb.com/sms";
+  const url = "https://millie.jaybulb.com/sms";
   const params = { From: "+15550001234", Body: "hi & bye" };
   const data = url + Object.keys(params).sort().map((k) => k + params[k]).join("");
   const good = createHmac("sha1", env.TWILIO_AUTH_TOKEN).update(data).digest("base64");

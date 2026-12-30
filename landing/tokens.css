@@ -1,5 +1,5 @@
-/* Secretary landing tokens, on Joshua Tree's system: Tree Sans (Inter 4.1, OFL), the same type scale on a 4 px grid,
-   the same spacing steps, a glass pill nav and 14 px cards. Secretary keeps cool neutrals and its own blue. */
+/* Millie landing tokens, on Joshua Tree's system: Tree Sans (Inter 4.1, OFL), the same type scale on a 4 px grid,
+   the same spacing steps, a menu bar and 14 px cards. Millie keeps cool neutrals and its own blue. */
 @font-face { font-family: "Tree Sans"; src: url(fonts/TreeSans-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url(fonts/TreeSans-Medium.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url(fonts/TreeSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }

@@ -3,8 +3,8 @@ import { pullTag } from "./cases.ts";
 import { feedStub } from "./live.ts";
 import { transcriptSig } from "./transcript.ts";
 
-// Joshua using his Mac by phone. Millie answers [MAC: action | his words], the Secretary app on that Mac does it
-// (macos/Secretary/Desk.swift holds the same short list and nothing more) and says how it went.
+// Joshua using his Mac by phone. Millie answers [MAC: action | his words], the Millie app on that Mac does it
+// (macos/Millie/Desk.swift holds the same short list and nothing more) and says how it went.
 // It always takes a code read back on this very call, even when the carrier vouches for the number. And because his
 // messages from strangers are in her prompt, she may only pass on words he said himself in his last few turns.
 const ACTIONS = ["open", "close", "web", "volume", "play", "screen off", "what's open"];

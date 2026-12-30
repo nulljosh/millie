@@ -1,5 +1,5 @@
 /* Hero, laid out like Joshua Tree's: one full card under the bar, the words on the left, the product running on the right.
-   Secretary's own scene: its blue, a line ringing out in circles, and a window that plays a real call and a real
+   Millie's own scene: its blue, a line ringing out in circles, and a window that plays a real call and a real
    outbound errand, lighting four stages in turn. hero.js plays it; the round button pauses it. Reduced motion gets a
    still scene. */
 .hero { display: block; padding: var(--bar) 0 0; }

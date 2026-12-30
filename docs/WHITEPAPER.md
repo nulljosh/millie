@@ -1,8 +1,8 @@
-# Secretary Technical Whitepaper
+# Millie Technical Whitepaper
 
 **v10** | October 2026
 
-Secretary is a phone number answered by an AI. Its assistant, Millie, picks up calls and texts for Joshua Trommel, answers questions about his work, takes messages, and puts urgent callers through to his cell. It runs on one Cloudflare Worker and a Twilio number, and costs close to nothing.
+Millie is a phone number answered by an AI of the same name. She picks up calls and texts for Joshua Trommel, answers questions about his work, takes messages, and puts urgent callers through to his cell. It runs on one Cloudflare Worker and a Twilio number, and costs close to nothing.
 
 ## The core loop
 

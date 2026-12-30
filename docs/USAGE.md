@@ -1,6 +1,6 @@
-# Using Secretary
+# Using Millie
 
-Secretary is a phone number that answers for you: **+1 604 262 1424**. Save it in your contacts as Secretary.
+Millie is a phone number that answers for you: **+1 604 262 1424**. Save it in your contacts as Millie.
 
 ## What it does
 
@@ -8,7 +8,7 @@ Secretary is a phone number that answers for you: **+1 604 262 1424**. Save it i
 
 **Someone calls it.** Millie picks up in an ElevenLabs voice (Bella), says she is your AI assistant, listens, and talks with them until they are done. When they hang up, you get a text with everything they said: `Call from +1604...: what they said`. A hang-up with nothing said still reaches you as a missed call.
 
-**Someone says it's urgent.** On a call, if they say it's urgent, an emergency, or insist on reaching you live, it texts you a heads-up and rings your cell from the Secretary number. No answer in 20 seconds and it tells them you have the message. Ordinary callers never ring through.
+**Someone says it's urgent.** On a call, if they say it's urgent, an emergency, or insist on reaching you live, it texts you a heads-up and rings your cell from Millie's number. No answer in 20 seconds and it tells them you have the message. Ordinary callers never ring through.
 
 **Someone asks about Joshua's work.** It knows every project on jaybulb.com: what each one does, the link, the price, and whether it is on the App Store. It reads the list live from the site once a day, so a new project shows up on its own. On a call it says links as words, like airwell dot jaybulb dot com.
 
@@ -16,7 +16,7 @@ Secretary is a phone number that answers for you: **+1 604 262 1424**. Save it i
 
 **It calls someone for you.** Give it a number and a goal, like "get my Telus bill down from $120". It dials, says it is calling for you, sits through hold music, presses menu keys, and works toward the goal until it says goodbye. If a real agent asks for your PIN, your phone rings: say it, hang up, and Millie takes the call back. She never says your PIN or account number herself. You get a text with what the other side said.
 
-**It texts someone for you.** Give it a number and the words. It sends them from the Secretary number.
+**It texts someone for you.** Give it a number and the words. It sends them from Millie's number.
 
 It never invents facts about you. It does not know your calendar, email or plans, and says so.
 
@@ -25,10 +25,10 @@ It never invents facts about you. It does not know your calendar, email or plans
 Both need the trigger secret. It lives in `.trigger_secret.local` in this folder, which git ignores.
 
 ```
-cd ~/Documents/Code/vault/secretary
+cd ~/Documents/Code/millie
 
 # call with a goal
-curl -X POST https://secretary.jaybulb.com/call/start \
+curl -X POST https://millie.jaybulb.com/call/start \
   -H "Authorization: Bearer $(cat .trigger_secret.local)" \
   -H "content-type: application/json" \
   -d '{"to":"+18005551234","goal":"get my Telus bill down from $120 a month, ask about retention deals"}'
@@ -40,7 +40,7 @@ curl -X POST https://secretary.trommatic.workers.dev/sms/start \
   -d '{"to":"+16045550100","body":"Running ten minutes late, sorry."}'
 ```
 
-Or just ask Claude Code: "have Secretary call Telus and get my bill down".
+Or just ask Claude Code: "have Millie call Telus and get my bill down".
 
 ## Which AI answers
 
@@ -54,7 +54,7 @@ Or just ask Claude Code: "have Secretary call Telus and get my bill down".
 
 ## Use your Mac by phone
 
-1. Open the Secretary app on the Mac and switch on "Millie can use this Mac" at the bottom left.
+1. Open the Millie app on the Mac and switch on "Millie can use this Mac" at the bottom left.
 2. Call 604 262 1424 from your phone and ask: "open my email", "close Safari", "look up sushi near me", "go to jaybulb dot com", "volume to 30", "pause the music", "turn the screen off", "what's open?".
 3. She texts you a code. Read it back once and the rest of that call is open.
 
@@ -85,7 +85,7 @@ Twilio is the phone line. Rough rates: the number is about $1.15 a month, a text
 
 ## How it was tested (2026-10-29)
 
-A real call through Twilio: the Secretary number called itself and played a scripted plumber. The full sentence came through and the summary text arrived on Joshua's phone. Texts were tested with signed webhooks, and an unsigned request gets a 403. A real outbound text was delivered. Hard questions ("is he free tomorrow, what's his email") get an honest "I don't know, I'll pass it along".
+A real call through Twilio: Millie's number called itself and played a scripted plumber. The full sentence came through and the summary text arrived on Joshua's phone. Texts were tested with signed webhooks, and an unsigned request gets a 403. A real outbound text was delivered. Hard questions ("is he free tomorrow, what's his email") get an honest "I don't know, I'll pass it along".
 
 ## Callbacks
 

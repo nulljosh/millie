@@ -98,7 +98,7 @@ def shoot(job):
     if not a:
         blue = np.linspace(0, 1, H)[:, None, None]; blue = Image.fromarray((np.broadcast_to(np.float32(TOP) * (1 - blue) + np.float32(LOW) * blue, (H, W, 3))).astype(np.uint8))
         big, lines = handset(860), [(s, e, words(t, 88, 880)) for s, e, t in SAID]
-        name, under, foot = words("Secretary", 250, 690), words("Every call, answered.", 56, 800, small), words("+1 604 262 1424      secretary.jaybulb.com", 36, 985, small)
+        name, under, foot = words("Millie", 250, 690), words("Every call, answered.", 56, 800, small), words("+1 604 262 1424      millie.jaybulb.com", 36, 985, small)
     for i in range(n):
         t, p = i / FPS, i / max(1, n - 1)
         if a and inside: v = Image.composite(move(im, .915), page, shape)

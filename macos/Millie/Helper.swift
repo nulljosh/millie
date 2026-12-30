@@ -19,7 +19,7 @@ enum Helper {
     /// Answers at once so the call can go on. The plan or the result comes later, through tell.
     static func start(_ action: String, id: String, text: String, tell: @escaping ([String: String]) -> Void) -> String {
         guard let claude else { return "Claude Code isn't installed on that Mac." }
-        guard let folder else { return "Pick a folder for Claude in the Secretary app first." }
+        guard let folder else { return "Pick a folder for Claude in the Millie app first." }
         guard busy == nil else { return "Claude is still on the last one." }
         var args: [String], place = folder
         if action == "task" {

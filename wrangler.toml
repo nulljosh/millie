@@ -1,7 +1,13 @@
+# The project is Millie. The Worker keeps its first name, secretary: a renamed Worker is a new Worker, with none of the
+# secrets, stored calls or Durable Objects. secretary.jaybulb.com stays too (Twilio's webhooks point at it) and stays first,
+# because wrangler dev rewrites req.url to the first custom domain.
 name = "secretary"
 main = "src/index.ts"
 compatibility_date = "2026-09-01"
-routes = [{ pattern = "secretary.jaybulb.com", custom_domain = true }]
+routes = [
+  { pattern = "secretary.jaybulb.com", custom_domain = true },
+  { pattern = "millie.jaybulb.com", custom_domain = true }
+]
 workers_dev = true
 
 kv_namespaces = [
