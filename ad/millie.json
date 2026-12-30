@@ -1,5 +1,5 @@
 {
- "out": "secretary-ad.mp4",
+ "out": "millie-ad.mp4",
  "size": [
   1920,
   1080
@@ -306,12 +306,12 @@
   ]
  ],
  "title": {
-  "text": "Secretary",
+  "text": "Millie",
   "secs": 1.4
  },
  "end": {
   "mark": "mark-white.png",
-  "name": "Secretary",
+  "name": "Millie",
   "secs": 3.0
  },
  "grain": 0.18

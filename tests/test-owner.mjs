@@ -38,7 +38,7 @@ async function rig(replies) {
     throw new Error("no network: " + u);
   };
   const hook = async (path, p) => {
-    const url = "https://secretary.jaybulb.com" + path, all = { CallSid: "CA1", From: OWNER, To: "+16045550111", ...p }, jobs = [];
+    const url = "https://millie.jaybulb.com" + path, all = { CallSid: "CA1", From: OWNER, To: "+16045550111", ...p }, jobs = [];
     const sig = createHmac("sha1", "t").update(url + Object.keys(all).sort().map((k) => k + all[k]).join("")).digest("base64");
     const r = await worker.fetch(new Request(url, { method: "POST", headers: { "x-twilio-signature": sig, "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(all) }), env, { waitUntil: (j) => jobs.push(j) });
     await Promise.all(jobs);
@@ -119,7 +119,7 @@ test("typing in the app cuts in on a live call, and the reply she was writing is
   let cutIn;
   const r = await rig(["Hello!", async () => { await cutIn(); return "never said"; }, "Okay."]);
   t.after(r.done);
-  const post = async (body, key = null) => worker.fetch(new Request("https://secretary.jaybulb.com/live/say", { method: "POST", headers: { authorization: `Bearer ${key ?? (await transcriptSig("main", "live"))}` }, body: JSON.stringify(body) }), r.env, { waitUntil() {} });
+  const post = async (body, key = null) => worker.fetch(new Request("https://millie.jaybulb.com/live/say", { method: "POST", headers: { authorization: `Bearer ${key ?? (await transcriptSig("main", "live"))}` }, body: JSON.stringify(body) }), r.env, { waitUntil() {} });
   const them = { From: "+16045550199" };
   let x = await r.hook("/voice", them);
   x = await r.hook(r.next(x), { ...them, SpeechResult: "hi" });
@@ -132,7 +132,7 @@ test("typing in the app cuts in on a live call, and the reply she was writing is
   await new Promise((res) => setTimeout(res, 5));
   const late = await r.hook(r.next(x), { ...them, SpeechResult: "does Friday work" });
   assert.match(late, /<Response><\/Response>/);
-  const path = r.redirects[0].replace("https://secretary.jaybulb.com", "");
+  const path = r.redirects[0].replace("https://millie.jaybulb.com", "");
   x = await r.hook(path, them);
   assert.match(x, /Yes, Friday works\./);
   assert.deepEqual((await r.env.CALL.get("CA1").fetch("https://call/history").then((x) => x.json())).slice(-2).map((m) => m.content), ["does Friday work", "Yes, Friday works."]);
@@ -268,10 +268,10 @@ test("a call ends in one short text with a short link that opens", async (t) => 
   let x = await r.hook("/voice", them);
   x = await r.hook(r.next(x), { ...them, SpeechResult: "tell him the part is in" });
   await r.hook("/voice/status", { ...them, CallStatus: "completed", Direction: "inbound" });
-  assert.match(r.texts[0], /^604 555 0199: tell him the part is in secretary\.jaybulb\.com\/t\/[0-9a-f]{12}$/);
+  assert.match(r.texts[0], /^604 555 0199: tell him the part is in millie\.jaybulb\.com\/t\/[0-9a-f]{12}$/);
   const page = await worker.fetch(new Request("https://" + r.texts[0].split(" ").at(-1)), r.env, {});
   assert.match(await page.text(), /the part is in/);
-  assert.equal((await worker.fetch(new Request("https://secretary.jaybulb.com/t/0123456789ab"), r.env, {})).status, 404);
+  assert.equal((await worker.fetch(new Request("https://millie.jaybulb.com/t/0123456789ab"), r.env, {})).status, 404);
   await r.hook("/voice/status", { From: "+16045550111", CallStatus: "completed", Direction: "inbound" });
   assert.equal(r.texts.length, 1); // her own test calls stay quiet
 });
@@ -283,7 +283,7 @@ test("a signed ElevenLabs post-call ends in the same text and link, and an unsig
   const body = JSON.stringify({ type: "post_call_transcription", data: { conversation_id: "conv_1", transcript: [{ role: "agent", message: "Hi, I'm Millie." }, { role: "user", message: "tell him the part is in" }, { role: "agent", message: null }], metadata: { phone_call: { direction: "inbound", external_number: "+16045550199", agent_number: "+16045550111", call_sid: "CA7" } } } });
   const post = async (secret, at = Math.floor(Date.now() / 1000)) => {
     const jobs = [], sig = `t=${at},v0=${createHmac("sha256", secret).update(`${at}.${body}`).digest("hex")}`;
-    const res = await worker.fetch(new Request("https://secretary.jaybulb.com/el/postcall", { method: "POST", headers: { "elevenlabs-signature": sig }, body }), r.env, { waitUntil: (j) => jobs.push(j) });
+    const res = await worker.fetch(new Request("https://millie.jaybulb.com/el/postcall", { method: "POST", headers: { "elevenlabs-signature": sig }, body }), r.env, { waitUntil: (j) => jobs.push(j) });
     await Promise.all(jobs);
     return res.status;
   };
@@ -294,7 +294,7 @@ test("a signed ElevenLabs post-call ends in the same text and link, and an unsig
   await r.hook("/voice/status", { CallSid: "CA7", From: "+16045550199", CallStatus: "completed", Direction: "inbound" });
   assert.equal(r.texts.length, 0);
   assert.equal(await post("el"), 200);
-  assert.match(r.texts[0], /^604 555 0199: tell him the part is in secretary\.jaybulb\.com\/t\/[0-9a-f]{12}$/);
+  assert.match(r.texts[0], /^604 555 0199: tell him the part is in millie\.jaybulb\.com\/t\/[0-9a-f]{12}$/);
   assert.match(r.kv.get("mem:+16045550199"), /the part is in/);
   assert.match(r.kv.get("t:CA7"), /Hi, I'm Millie/);
   assert.equal(await post("el"), 200); // delivered again: accepted, but no second text
@@ -309,7 +309,7 @@ test("an ElevenLabs post-call whose text failed goes out on the next delivery", 
   const post = async () => {
     const jobs = [], at = Math.floor(Date.now() / 1000), sig = `t=${at},v0=${createHmac("sha256", "el").update(`${at}.${body}`).digest("hex")}`;
     try {
-      return (await worker.fetch(new Request("https://secretary.jaybulb.com/el/postcall", { method: "POST", headers: { "elevenlabs-signature": sig }, body }), r.env, { waitUntil: (j) => jobs.push(j) })).status;
+      return (await worker.fetch(new Request("https://millie.jaybulb.com/el/postcall", { method: "POST", headers: { "elevenlabs-signature": sig }, body }), r.env, { waitUntil: (j) => jobs.push(j) })).status;
     } finally {
       await Promise.all(jobs);
     }

@@ -353,7 +353,7 @@ export default {
       const br = from === env.OWNER_PHONE && parseBriefCommand(body);
       if (br) {
         const code = await startBrief(env.CONVOS, br);
-        await sendSms(env, env.OWNER_PHONE, `Secretary code ${code}. Text it back within 10 minutes to let Millie call with your case brief. Didn't ask? Ignore this.`);
+        await sendSms(env, env.OWNER_PHONE, `Millie code ${code}. Text it back within 10 minutes to let Millie call with your case brief. Didn't ask? Ignore this.`);
         return twiml("");
       }
       const go = from === env.OWNER_PHONE && parseGo(body);
@@ -536,7 +536,7 @@ export default {
       if (((await timed("live check", liveCall(env, callSid)))?.took ?? 0) > began) return twiml("");
       if (reply === "[UNLOCK]") {
         const first = !tries;
-        if (first) await sendSms(env, env.OWNER_PHONE, `Secretary code ${await codeFor(env, callSid)}. Read it to Millie on the call you're on. Not on a call? Someone is using your number, so ignore this.`);
+        if (first) await sendSms(env, env.OWNER_PHONE, `Millie code ${await codeFor(env, callSid)}. Read it to Millie on the call you're on. Not on a call? Someone is using your number, so ignore this.`);
         const line = tries > TRIES ? "That part stays locked on this call. Text me instead and I'll answer there." : first ? "I just texted you a code. Read it to me, or key it in." : "Read me the code I texted you, or key it in.";
         history.push({ role: "assistant", content: line });
         show({ reply: line });
@@ -574,7 +574,7 @@ export default {
         if (toOwner)
           reply = await runTags(reply, env.CONVOS, quick);
       }
-      // Urgent: ring Joshua's cell from the Secretary number, with a heads-up text first so he knows why.
+      // Urgent: ring Joshua's cell from Millie's number, with a heads-up text first so he knows why.
       // Quiet hours: an urgent inbound caller gets a message taken instead of a ring.
       if (boss) reply = reply.replace("[TRANSFER]", "").trim();
       if (!goal && reply.includes("[TRANSFER]") && (await env.CONVOS.get("quiet"))) {

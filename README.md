@@ -1,12 +1,12 @@
-<img src="icon.svg" width="80" height="80" alt="Secretary icon">
+<img src="icon.svg" width="80" height="80" alt="Millie icon">
 
-![version](https://img.shields.io/badge/version-v12.0.1-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-v13.0.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
-A phone number that answers for you.
+A phone number that answers for you. Formerly Secretary.
 
 Call or text **+1 604 262 1424**. Millie, an AI, picks up, says she's an AI, answers questions about Joshua's projects, and takes messages. Joshua gets every text and a one-line summary of every call.
 
-[secretary.jaybulb.com](https://secretary.jaybulb.com)
+Named after Millie herself, the one who picks up. Joshua's dad gave her the name.
 
 ## Features
 

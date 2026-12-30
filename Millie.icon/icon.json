@@ -24,11 +24,11 @@
         {
           "glass": false,
           "image-name": "glyph.png",
-          "name": "Secretary"
+          "name": "Millie"
         }
       ],
       "lighting": "individual",
-      "name": "Secretary",
+      "name": "Millie",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.3

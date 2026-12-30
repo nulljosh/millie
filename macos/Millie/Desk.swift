@@ -60,7 +60,7 @@ enum Desk {
     private static func close(_ said: String) -> String {
         guard let app = find(said) else { return "I couldn't find an app called \(said)." }
         let title = app.deletingPathExtension().lastPathComponent
-        guard title != "Finder", title != "Secretary" else { return "I'll leave \(title) open." }
+        guard title != "Finder", title != "Millie" else { return "I'll leave \(title) open." }
         guard let running = NSWorkspace.shared.runningApplications.first(where: { $0.bundleURL?.lastPathComponent == app.lastPathComponent }) else { return "\(title) isn't open." }
         // Asks like Command Q, so unsaved work still gets its question.
         return running.terminate() ? "I asked \(title) to close." : "\(title) wouldn't close."
@@ -68,7 +68,7 @@ enum Desk {
 
     private static func whatsOpen() -> String {
         let front = NSWorkspace.shared.frontmostApplication?.localizedName
-        let names = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }.compactMap(\.localizedName).filter { $0 != "Finder" && $0 != "Secretary" }
+        let names = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }.compactMap(\.localizedName).filter { $0 != "Finder" && $0 != "Millie" }
         guard !names.isEmpty else { return "Nothing is open." }
         let list = names.prefix(6).joined(separator: ", ") + (names.count > 6 ? " and \(names.count - 6) more" : "")
         return "Open now: \(list)." + (front.map { names.contains($0) ? " \($0) is in front." : "" } ?? "")

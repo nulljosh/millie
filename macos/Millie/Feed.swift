@@ -90,9 +90,11 @@ final class Feed: ObservableObject {
     private var loop: Task<Void, Never>?
     private var key = ""
     private let url: URL
-    private static let keyFile = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/secretary/live-key")
+    private static let keyFile = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/millie/live-key")
+    /// Where the key lived while the app was called Secretary. Read if the new file isn't there yet, never written.
+    private static let oldKeyFile = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/secretary/live-key")
 
-    init(url: URL = URL(string: ProcessInfo.processInfo.environment["SECRETARY_URL"] ?? "wss://secretary.jaybulb.com/live")!) {
+    init(url: URL = URL(string: ProcessInfo.processInfo.environment["MILLIE_URL"] ?? "wss://millie.jaybulb.com/live")!) {
         self.url = url
     }
 
@@ -101,8 +103,9 @@ final class Feed: ObservableObject {
 
     func start() {
         loop?.cancel()
-        let key = ProcessInfo.processInfo.environment["SECRETARY_KEY"]
+        let key = ProcessInfo.processInfo.environment["MILLIE_KEY"]
             ?? (try? String(contentsOf: Self.keyFile, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines)
+            ?? (try? String(contentsOf: Self.oldKeyFile, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let key, !key.isEmpty else { link = .needsKey; return }
         self.key = key
         link = .connecting

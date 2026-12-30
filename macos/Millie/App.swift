@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SecretaryApp: App {
+struct MillieApp: App {
     @StateObject private var feed = Feed()
 
     init() {
@@ -10,7 +10,7 @@ struct SecretaryApp: App {
     }
 
     var body: some Scene {
-        Window("Secretary", id: "main") {
+        Window("Millie", id: "main") {
             MainView(feed: feed)
                 .frame(minWidth: 720, minHeight: 440)
                 .tint(.brand)

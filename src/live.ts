@@ -134,7 +134,7 @@ export class LiveFeed {
     const job = ask.action === "task" || ask.action === "go";
     const macs = this.state.getWebSockets().filter((ws) => (ws.deserializeAttachment() as { mac?: string } | null)?.mac);
     const mac = macs.filter((ws) => !job || (ws.deserializeAttachment() as { tasks?: boolean }).tasks).at(-1);
-    if (!mac) return macs.length ? "Pick a folder for Claude in the Secretary app first." : "Your Mac isn't listening. The Secretary app has to be open on it, with Millie allowed to use it.";
+    if (!mac) return macs.length ? "Pick a folder for Claude in the Millie app first." : "Your Mac isn't listening. The Millie app has to be open on it, with Millie allowed to use it.";
     let timer: ReturnType<typeof setTimeout> | undefined;
     const done = new Promise<string>((r) => {
       this.asked.set(id, r);

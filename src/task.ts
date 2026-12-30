@@ -2,7 +2,7 @@ import type { Env } from "./index.ts";
 import { feedStub } from "./live.ts";
 
 // Bigger jobs on his Mac by phone. On a call he has proven with a code, Millie answers [TASK] and the app has Claude Code
-// read one folder and write a plan (macos/Secretary/Helper.swift). The plan is texted to his real phone with its own code,
+// read one folder and write a plan (macos/Millie/Helper.swift). The plan is texted to his real phone with its own code,
 // and no file changes until that code comes back by text. The request is his own sentence, never the model's wording.
 export const TASK_RULES =
   " For a bigger job on his files or code, when he asks you to have Claude do something or to build, fix, write or change something, reply only [TASK].";
