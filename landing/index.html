@@ -25,33 +25,38 @@
 <link rel="stylesheet" href="hero.css">
 <script src="landing.js" defer></script>
 <script src="hero.js" defer></script>
+<script src="footer-band.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="localnav" aria-label="Secretary">
-  <div class="pill">
-    <a class="localnav-brand" href="#top" aria-label="Secretary home"><img src="icon.svg" alt="" width="22" height="22"><span>Secretary</span></a>
-    <a class="localnav-link" href="#app">Mac app</a>
-    <a class="localnav-link" href="#features">Features</a>
-    <a class="localnav-link" href="#specs">Specs</a>
-    <a class="localnav-cta" href="tel:+16042621424">Call it</a>
-  </div>
+  <a class="localnav-brand" href="#top" aria-label="Secretary, top of the page"><img src="icon.svg" alt="" width="18" height="18"><span>Secretary</span></a>
+  <a class="localnav-link" href="#app">Mac app</a><a class="localnav-link" href="#features">Features</a><a class="localnav-link" href="#film">Film</a><a class="localnav-link" href="#specs">Specs</a>
+  <a class="localnav-cta" href="tel:+16042621424">Call it</a>
+  <time id="bar-clock" aria-hidden="true"></time>
 </nav>
+<script>(function () { var t = document.getElementById('bar-clock'), d; (function tick() { d = new Date();
+  try { t.innerHTML = '<span class="place">Vancouver&ensp;</span>' + d.toLocaleTimeString('en-CA', { timeZone: 'America/Vancouver', hour: 'numeric', minute: '2-digit' }).replace('a.m.', 'AM').replace('p.m.', 'PM'); } catch (e) { return; }
+  setTimeout(tick, 60050 - d % 60000); })(); })();</script>
 
 <main id="main">
 <span id="top"></span>
 <header class="hero" id="hero">
-  <div class="backdrop" aria-hidden="true" inert><div class="ground" id="board"></div></div>
-  <div class="sky" id="sky" aria-hidden="true" inert></div>
-  <div class="wrap center hero-copy">
-    <p class="eyebrow"><span class="prompt">millie@secretary %</span>A phone line</p>
-    <h1 class="hero-h1">Your phone, <em>answered.</em></h1>
-    <p class="lead">Calls picked up. Texts answered. Every message on your phone.</p>
-    <div class="cta">
-      <a class="btn btn-solid" href="tel:+16042621424">Call +1 604 262 1424</a>
-      <a class="btn btn-ghost" href="sms:+16042621424">Text it</a>
+  <div class="hero-card">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="hero-h1">Your phone, <em>answered.</em></h1>
+        <p class="lead">Calls picked up. Texts answered. Every message on your phone.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="tel:+16042621424">Call +1 604 262 1424</a>
+          <a class="btn btn-ghost" href="sms:+16042621424">Text it</a>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="cmd" id="rCmd">call +1 604 262 1424</span><span class="said" id="rSaid"></span></p>
+      </div>
+      <div class="hero-stage" aria-hidden="true" inert><div id="board"></div></div>
     </div>
-    <p class="readout" aria-hidden="true"><span class="cmd" id="rCmd">call +1 604 262 1424</span><span class="said" id="rSaid"></span></p>
+    <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause the scene" hidden><svg class="i-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3v10l8-5z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
@@ -190,20 +195,23 @@
 
 <footer>
   <section class="grain-zone" aria-label="About Secretary">
-    <div class="seal"><img src="icon.svg" alt="" width="96" height="96"></div>
+    <div class="seal"><img src="icon.svg" alt="" width="72" height="72"></div>
     <div class="foot-story">
       <h2>Nobody gets voicemail.</h2>
-      <p class="closing">Secretary is one phone number with Millie on the other end. She picks up, answers, takes the message and texts it to Joshua, in English or French, any hour.</p>
-      <div class="keys" aria-hidden="true"><span>+1</span><span>6</span><span>0</span><span>4</span><span>2</span><span>6</span><span>2</span><span>1</span><span>4</span><span>2</span><span>4</span></div>
+      <p class="closing">One phone number with Millie on the other end. She picks up, answers, takes the message and texts it to Joshua, in English or French, any hour.</p>
+      <div class="keys" id="keys" aria-hidden="true"><span>+1</span><span>6</span><span>0</span><span>4</span><span>2</span><span>6</span><span>2</span><span>1</span><span>4</span><span>2</span><span>4</span></div>
     </div>
   </section>
   <nav class="foot-dir" aria-label="Footer">
     <div class="foot-col"><h3>Reach it</h3><ul><li><a href="tel:+16042621424">Call</a></li><li><a href="sms:+16042621424">Text</a></li></ul></div>
-    <div class="foot-col"><h3>Explore</h3><ul><li><a href="#app">Mac app</a></li><li><a href="#features">Features</a></li><li><a href="#specs">Tech specs</a></li><li><a href="#film">Film</a></li></ul></div>
+    <div class="foot-col"><h3>Explore</h3><ul><li><a href="#app">Mac app</a></li><li><a href="#features">Features</a></li><li><a href="#film">Film</a></li><li><a href="#specs">Tech specs</a></li></ul></div>
     <div class="foot-col"><h3>Project</h3><ul><li><a href="https://github.com/nulljosh/secretary">Source</a></li><li><a href="privacy">Privacy</a></li><li><a href="mailto:info@jaybulb.com?subject=Secretary">Feedback</a></li></ul></div>
-    <div class="foot-col"><h3>Jaybulb</h3><ul><li><a href="https://jaybulb.com">More apps</a></li><li><a href="https://joshuatree.jaybulb.com">Joshua Tree</a></li></ul></div>
+    <div class="foot-col"><h3>Jaybulb</h3><ul><li><a href="https://jaybulb.com">More apps</a></li><li><a href="https://turing.jaybulb.com">Samantha</a></li><li><a href="https://joshuatree.jaybulb.com">Joshua Tree</a></li></ul></div>
   </nav>
-  <div class="sheet-rule"><span>&copy; 2026 Joshua Trommel &middot; MIT License</span><a href="#top">Back to top</a></div>
+  <div class="foot-bar">
+    <p class="foot-meta"><span class="nb">Secretary &middot; MIT License</span> <span class="sep">&middot;</span> <span class="nb">&copy; 2026 Joshua Trommel</span> <span class="sep">&middot;</span> <span class="nb">Made with <span class="heart">&hearts;</span> in Vancouver, BC</span></p>
+  </div>
+  <div class="foot-landscape" aria-hidden="true"><canvas></canvas></div>
 </footer>
 </body>
 </html>

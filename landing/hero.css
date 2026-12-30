@@ -1,66 +1,82 @@
-/* Hero, after Plank and Keyrate: one scene in Secretary's own objects. A phone thread lies tilted on the desk under the
-   title and plays a real call and a real outbound errand; the four stages of each light in turn and a status strip
-   prints what is happening. Loose dial keys drift around it at three depths. hero.js moves every layer at its own
-   scroll speed and leans the scene away from the pointer. Reduced motion gets a still scene. */
-.hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 880px); display: flex; flex-direction: column; align-items: center;
-        padding: clamp(112px, 17vh, 184px) 0 calc(var(--u) * 11); --u: clamp(18px, 2.4vw, 30px); }
-.hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-.hero .hero-h1 { font-size: clamp(44px, 6.4vw, 88px); letter-spacing: -.04em; line-height: 1; max-width: 12em; }
-.hero .lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
-
-.backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-            -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-.backdrop::after { content: ""; position: absolute; inset: 0;
-            background: radial-gradient(ellipse 46% 40% at 50% 30%, color-mix(in srgb, var(--bg) 94%, transparent),
-                        color-mix(in srgb, var(--bg) 55%, transparent) 70%, color-mix(in srgb, var(--bg) 10%, transparent)); }
-.ground { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -1.5); display: flex; justify-content: center; will-change: transform;
-          -webkit-mask-image: radial-gradient(ellipse 62% 80% at 50% 40%, #000 55%, transparent 100%);
-          mask-image: radial-gradient(ellipse 62% 80% at 50% 40%, #000 55%, transparent 100%); }
-.ed { width: min(1080px, 120vw); transform: perspective(1500px) rotateX(38deg); transform-origin: 50% 100%;
-      background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--u) * .9);
-      box-shadow: 0 calc(var(--u) * .4) 0 var(--line), 0 40px 80px -30px rgba(0, 0, 0, .25); overflow: hidden; }
-.ed-bar { display: flex; align-items: center; gap: calc(var(--u) * .5); padding: calc(var(--u) * .5) calc(var(--u) * .9); border-bottom: 1px solid var(--line);
-          font: 600 calc(var(--u) * .5)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
-.ed-bar i { width: calc(var(--u) * .42); height: calc(var(--u) * .42); border-radius: 50%; background: var(--line); }
-.ed-bar b { margin-left: calc(var(--u) * .3); font-weight: 600; text-transform: none; letter-spacing: 0; font-family: var(--mono); }
-.stages { margin-left: auto; display: flex; gap: calc(var(--u) * .25); }
-.stages span { padding: calc(var(--u) * .16) calc(var(--u) * .4); border-radius: 999px; border: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
-.stages span.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.stages span.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-.thread { display: flex; flex-direction: column; gap: calc(var(--u) * .3); padding: calc(var(--u) * .8) calc(var(--u) * .9); min-height: calc(var(--u) * 11); }
-.thread .when { margin-top: calc(var(--u) * .2); font-size: calc(var(--u) * .5); line-height: 1.2; color: var(--sub); text-align: center; }
-.thread .bub { max-width: 78%; padding: calc(var(--u) * .3) calc(var(--u) * .6); border-radius: calc(var(--u) * .7); background: var(--bg); border: 1px solid var(--line);
-               font-size: calc(var(--u) * .62); line-height: 1.4; color: var(--text); }
-.thread .bub.r { align-self: flex-end; background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.thread .bub.typing::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -.18em; background: currentColor; animation: blink 1s steps(1) infinite; }
-.ed-out { margin: 0; padding: calc(var(--u) * .45) calc(var(--u) * .9) calc(var(--u) * .6); border-top: 1px solid var(--line);
-          font: calc(var(--u) * .56)/calc(var(--u) * .86) var(--mono); color: var(--sub); white-space: pre; min-height: calc(var(--u) * 3.4); }
-.ed-out b { color: var(--accent); font-weight: 600; }
-
-/* the sky: loose dial keys at three depths */
-.sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
-       -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent); }
-.sky .layer { position: absolute; inset: 0; will-change: transform; }
-.tok { position: absolute; display: grid; place-items: center; height: var(--s); min-width: var(--s); padding: 0 calc(var(--s) * .3);
-       border-radius: calc(var(--s) * .22); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 calc(var(--s) * .06) 0 var(--line);
-       font: 600 calc(var(--s) * .4)/1 var(--mono); color: var(--sub); white-space: nowrap; user-select: none;
-       animation: drift ease-in-out infinite alternate; }
-.tok.hot { color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
-.sky .far .tok { filter: blur(.8px); }
-.sky .near .tok { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .14)); }
-@keyframes drift { from { transform: translateY(-10px) rotate(var(--r)); } to { transform: translateY(10px) rotate(calc(var(--r) + 6deg)); } }
+/* Hero, laid out like Joshua Tree's: one full card under the bar, the words on the left, the product running on the right.
+   Secretary's own scene: its blue, a line ringing out in circles, and a window that plays a real call and a real
+   outbound errand, lighting four stages in turn. hero.js plays it; the round button pauses it. Reduced motion gets a
+   still scene. */
+.hero { display: block; padding: var(--bar) 0 0; }
+.hero-card { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; color: #fff;
+             background: linear-gradient(160deg, #3a6ee0 0%, #0847c4 52%, #052c80 100%); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 50fr); align-items: center; gap: 5%;
+             min-height: min(calc(100svh - var(--bar)), 860px); padding: 72px 3.6% 88px; }
+.hero-copy { position: relative; z-index: 2; text-align: left; }
+.hero .hero-h1 { color: #fff; font-family: var(--font-display); font-size: clamp(44px, 6.1cqw, 92px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700;
+                 text-shadow: 0 2px 24px rgba(4, 20, 70, .35); }
+.hero .hero-h1 em { display: block; font-style: normal; color: #bdd4ff; }
+.hero .lead { max-width: 34ch; margin: 18px 0 0; color: rgba(255, 255, 255, .88); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
+.hero .cta { justify-content: flex-start; gap: 10px; margin-top: 28px; }
+.hero .btn { min-height: 46px; font-size: var(--t17); }
+.hero .btn-solid { background: #fff; color: #0a2f86; }
+.hero .btn-ghost { color: #fff; background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero .btn-ghost:hover { background: rgba(255, 255, 255, .2); }
 
 /* the readout under the buttons: the line it is on, and what it is doing */
-.readout { margin-top: 28px; display: flex; align-items: center; gap: 12px; max-width: min(92vw, 620px); font: 15px/1.4 var(--mono); color: var(--sub); white-space: nowrap; }
-.readout .cmd { flex: none; white-space: nowrap; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-.readout .said { min-width: 0; overflow: hidden; text-overflow: ellipsis; min-height: 1.4em; }
-.readout .said::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.18em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+.readout { display: inline-flex; align-items: center; gap: 10px; height: 34px; max-width: 100%; margin-top: 24px; padding: 0 14px 0 6px; border-radius: 999px;
+           background: rgba(4, 20, 70, .42); font: 13px/20px var(--mono); color: rgba(255, 255, 255, .9); white-space: nowrap; }
+.readout .cmd { flex: none; padding: 2px 10px; border-radius: 999px; font-weight: 600; background: rgba(189, 212, 255, .2); color: #bdd4ff; }
+.readout .said { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.readout .said::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.15em; background: #bdd4ff; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-@media (max-width: 560px) {
-  .hero { --u: 4.6vw; padding-bottom: calc(var(--u) * 12); }
-  .ed { width: 150vw; transform: perspective(900px) rotateX(32deg); }
+/* the line ringing: circles going out from behind the window */
+.rings { position: absolute; left: 73%; top: 50%; z-index: -1; pointer-events: none; }
+.rings i { position: absolute; left: 0; top: 0; width: 92cqw; height: 92cqw; margin: -46cqw 0 0 -46cqw; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5);
+           background: radial-gradient(closest-side, transparent 70%, rgba(255, 255, 255, .07)); opacity: 0; animation: ring 7.5s linear infinite; }
+.rings i:nth-child(2) { animation-delay: -2.5s; }
+.rings i:nth-child(3) { animation-delay: -5s; }
+@keyframes ring { from { transform: scale(.25); opacity: .6; } to { transform: scale(1.15); opacity: 0; } }
+.paused .rings i { animation-play-state: paused; }
+
+/* the window: a thread, four stages and a status strip */
+.hero-stage { --u: clamp(15px, 1.95cqw, 28px); position: relative; z-index: 1; }
+.ed { background: var(--surface); color: var(--text); border-radius: calc(var(--u) * .7); overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(4, 20, 70, .25), 0 40px 80px -24px rgba(2, 12, 48, .6); }
+.ed-bar { display: flex; align-items: center; gap: calc(var(--u) * .4); padding: calc(var(--u) * .55) calc(var(--u) * .8); border-bottom: 1px solid var(--line);
+          font: 600 calc(var(--u) * .46)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
+.ed-bar i { width: calc(var(--u) * .46); height: calc(var(--u) * .46); border-radius: 50%; background: #ff5f57; }
+.ed-bar i:nth-child(2) { background: #febc2e; }
+.ed-bar i:nth-child(3) { background: #28c840; }
+.ed-bar b { margin-left: calc(var(--u) * .3); font-weight: 600; text-transform: none; letter-spacing: 0; font-family: var(--mono); white-space: nowrap; }
+.stages { margin-left: auto; display: flex; gap: calc(var(--u) * .2); }
+.stages span { padding: calc(var(--u) * .16) calc(var(--u) * .38); border-radius: 999px; border: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
+.stages span.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.stages span.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.thread { display: flex; flex-direction: column; gap: calc(var(--u) * .3); padding: calc(var(--u) * .8); height: calc(var(--u) * 11.5); overflow: hidden; }
+.thread .when { margin-top: calc(var(--u) * .2); font-size: calc(var(--u) * .5); line-height: 1.2; color: var(--sub); text-align: center; }
+.thread .bub { max-width: 82%; align-self: flex-start; padding: calc(var(--u) * .32) calc(var(--u) * .6); border-radius: calc(var(--u) * .7); background: var(--bubble);
+               font-size: calc(var(--u) * .62); line-height: 1.4; color: var(--text); }
+.thread .bub.r { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+.thread .bub.typing::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -.18em; background: currentColor; animation: blink 1s steps(1) infinite; }
+.ed-out { margin: 0; padding: calc(var(--u) * .45) calc(var(--u) * .8) calc(var(--u) * .6); border-top: 1px solid var(--line);
+          font: calc(var(--u) * .52)/calc(var(--u) * .84) var(--mono); color: var(--sub); white-space: pre; overflow: hidden; height: calc(var(--u) * 4.4); }
+.ed-out b { color: var(--accent); font-weight: 600; }
+
+.hero-pause { position: absolute; left: 18px; bottom: 18px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%;
+              display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(4, 20, 70, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero-pause:hover { background: rgba(4, 20, 70, .75); }
+.hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hero-pause[hidden], .hero-pause .i-play, .paused .hero-pause .i-pause { display: none; }
+.paused .hero-pause .i-play { display: block; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; min-height: 0; padding: 48px 20px 84px; }
+  .hero .hero-h1 { font-size: clamp(44px, 13cqw, 72px); }
+  .hero-stage { --u: clamp(15px, 4.4cqw, 26px); }
+  .rings { left: 50%; top: 72%; }
+  .rings i { width: 180cqw; height: 180cqw; margin: -90cqw 0 0 -90cqw; }
   .stages span:nth-child(n+3) { display: none; }
-  .readout { font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .tok { animation: none; } .readout .said::after, .thread .bub.typing::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rings i { animation: none; opacity: .22; transform: scale(.5); }
+  .rings i:nth-child(2) { transform: scale(.8); }
+  .rings i:nth-child(3) { transform: scale(1.1); }
+  .readout .said::after, .thread .bub.typing::after { animation: none; }
+}
